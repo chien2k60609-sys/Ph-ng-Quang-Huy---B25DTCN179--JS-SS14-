@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const searchInput = document.getElementById("search-input");
+
+        searchInput.addEventListener("input", function () {
+            let keyword = searchInput.value.toLowerCase();
+
+            let productItems = document.querySelectorAll(".product-item");
+
+            productItems.forEach(function (item) {
+                let text = item.textContent.toLowerCase();
+
+                if (text.includes(keyword)) {
+                    item.style.display = "";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

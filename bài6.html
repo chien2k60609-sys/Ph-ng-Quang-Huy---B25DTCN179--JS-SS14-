@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function renderProducts(list) {
+            let productList = document.getElementById("product-list");
+            productList.innerHTML = "";
+
+            for (let i = 0; i < list.length; i++) {
+                const li = document.createElement("li");
+                li.className = "product-item";
+                li.textContent = list[i].name + " - " + list[i].price + " VNĐ";
+                productList.appendChild(li);
+            }
+        }
+        let sortA = document.getElementById("sort-asc");
+        let sortB = document.getElementById("sort-desc");
+        sortA.addEventListener("click", function () {
+            products.sort(function (a, b) {
+                return a.price - b.price;
+            });
+            renderProducts(products);
+        });
+        sortB.addEventListener("click", function () {
+            products.sort(function (a, b) {
+                return b.price - a.price;
+            });
+            renderProducts(products);
+        });
+    </script>
+</body>
+
+</html>
